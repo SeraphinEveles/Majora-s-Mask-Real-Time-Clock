@@ -1,0 +1,48 @@
+[manifest]
+id = "mm_real_time_clock"
+version = "1.0.0"
+display_name = "Real-Time Clock"
+description = """
+Termina runs on your PC's clock. The in-game time is the actual time of day, a day lasts 24 real hours, and the moon falls 72 real hours after dawn of the first day.
+
+Days keep passing while the game is closed."""
+short_description = "In-game time follows your PC's clock, 24 hours a day."
+authors = [ "SeraphinEveles" ]
+game_id = "mm"
+minimum_recomp_version = "1.2.2"
+dependencies = [ ]
+optional_dependencies = [ ]
+native_libraries = [
+    { name = "realtime_native", funcs = ["realtime_local_seconds"] }
+]
+
+[[manifest.config_options]]
+id = "time_skips"
+name = "Time Skips"
+description = "Off: the clock always matches your PC. Song of Double Time does nothing. On: Song of Double Time, the scarecrow's dance and Grandma's stories push the game ahead of your PC's clock for the rest of the cycle. Time still runs at real speed."
+type = "Enum"
+options = [ "Off", "On" ]
+default = "Off"
+
+[[manifest.config_options]]
+id = "moon_while_away"
+name = "Moon While Away"
+description = "What happens if the third night ends while you aren't playing. Waits: you come back on the Final Day. Falls: the moon crashes and you lose everything since your last Song of Time."
+type = "Enum"
+options = [ "Waits", "Falls" ]
+default = "Waits"
+
+[[manifest.config_options]]
+id = "hud_clock"
+name = "Digital Clock"
+description = "Shows the time in digits below the three-day clock."
+type = "Enum"
+options = [ "24-Hour", "12-Hour", "Off" ]
+default = "24-Hour"
+
+[inputs]
+elf_path = "build/mod.elf"
+mod_filename = "mm_real_time_clock"
+func_reference_syms_file = "Zelda64RecompSyms/mm.us.rev1.syms.toml"
+data_reference_syms_files = [ "Zelda64RecompSyms/mm.us.rev1.datasyms.toml", "Zelda64RecompSyms/mm.us.rev1.datasyms_static.toml" ]
+additional_files = [ ]
