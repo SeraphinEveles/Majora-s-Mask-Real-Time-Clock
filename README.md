@@ -50,6 +50,10 @@ Needs clang and lld with MIPS support, make, a mingw-w64 compiler for the Window
 
 `sh tests/run.sh` runs the mod against the original day/night code from the decompilation with a simulated clock. It needs python3 and gcc-multilib.
 
+## AI disclosure
+
+This mod was made with AI. The idea, direction and playtesting feedback are SeraphinEveles's. The code, tests and documentation were written by Claude, Anthropic's AI model, which also ran the automated tests in the simulator and in the game.
+
 ## License
 
 MIT. Based on [MMRecompModTemplate](https://github.com/Zelda64Recomp/MMRecompModTemplate) (CC0). No game assets or ROM data are included.
